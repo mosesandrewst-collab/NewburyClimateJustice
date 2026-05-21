@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Climate Justice in Newbury, Vermont</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Source+Serif+4:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --dark: #1a3a2a;
+    --mid: #2c5f2d;
+    --moss: #97bc62;
+    --cream: #f5f5f0;
+    --white: #ffffff;
+    --light: #e8f0e0;
+    --text: #1e1e1e;
+    --muted: #5a6b52;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Source Serif 4', Georgia, serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(26,58,42,0.97);
+    backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2.5rem;
+    height: 56px;
+    border-bottom: 1px solid rgba(151,188,98,0.2);
+  }
+  nav .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem; font-weight: 700;
+    color: var(--moss); letter-spacing: 0.02em;
+    text-decoration: none;
+  }
+  nav ul { list-style: none; display: flex; gap: 2rem; }
+  nav ul a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none; font-size: 0.78rem;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    font-family: 'Source Serif 4', serif;
+    transition: color 0.2s;
+  }
+  nav ul a:hover { color: var(--moss); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    background: var(--dark);
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 0 0 5rem 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 40%, rgba(44,95,45,0.35) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 40% at 20% 80%, rgba(151,188,98,0.08) 0%, transparent 60%);
+  }
+  .hero-lines {
+    position: absolute; inset: 0; opacity: 0.06;
+    background-image: repeating-linear-gradient(
+      0deg, transparent, transparent 39px,
+      rgba(151,188,98,0.8) 39px, rgba(151,188,98,0.8) 40px
+    );
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: 900px; padding: 0 3rem;
+  }
+  .hero-tag {
+    display: inline-block;
+    font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--moss); font-family: 'Source Serif 4', serif;
+    border: 1px solid rgba(151,188,98,0.4);
+    padding: 0.35rem 0.9rem; margin-bottom: 1.8rem;
+    opacity: 0; animation: fadeUp 0.8s 0.2s forwards;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 7vw, 6rem);
+    font-weight: 900; line-height: 1.0;
+    color: var(--white); margin-bottom: 1.5rem;
+    opacity: 0; animation: fadeUp 0.9s 0.4s forwards;
+  }
+  .hero-title em {
+    color: var(--moss); font-style: italic;
+  }
+  .hero-sub {
+    font-size: 1.1rem; font-weight: 300; line-height: 1.7;
+    color: rgba(255,255,255,0.65); max-width: 560px;
+    opacity: 0; animation: fadeUp 0.9s 0.6s forwards;
+  }
+  .hero-scroll {
+    position: absolute; bottom: 2rem; left: 50%;
+    transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    color: rgba(255,255,255,0.3); font-size: 0.7rem; letter-spacing: 0.15em;
+    text-transform: uppercase;
+    animation: bounce 2s infinite;
+  }
+  .hero-scroll::after {
+    content: '';
+    width: 1px; height: 40px;
+    background: linear-gradient(to bottom, rgba(151,188,98,0.5), transparent);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(6px); }
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 6rem 2.5rem; }
+  .section-inner { max-width: 960px; margin: 0 auto; }
+
+  .section-label {
+    font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--moss); font-family: 'Source Serif 4', serif;
+    margin-bottom: 0.75rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .section-label::before {
+    content: ''; display: block;
+    width: 28px; height: 1px; background: var(--moss);
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700; line-height: 1.15;
+    color: var(--dark); margin-bottom: 1rem;
+  }
+  .section-title.light { color: var(--white); }
+  .section-lead {
+    font-size: 1.05rem; font-weight: 300; line-height: 1.8;
+    color: var(--muted); max-width: 600px;
+  }
+
+  /* ── OVERVIEW ── */
+  #overview { background: var(--cream); }
+  .overview-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem; margin-top: 3.5rem;
+  }
+  .overview-card {
+    background: var(--white);
+    border-top: 3px solid var(--moss);
+    padding: 2rem 1.75rem;
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .overview-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(26,58,42,0.1);
+  }
+  .card-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem; font-weight: 900;
+    color: rgba(151,188,98,0.35); line-height: 1;
+    margin-bottom: 0.75rem;
+  }
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem; font-weight: 700;
+    color: var(--dark); margin-bottom: 0.75rem;
+  }
+  .card-body {
+    font-size: 0.92rem; line-height: 1.75;
+    color: var(--muted);
+  }
+
+  /* ── PARTICIPANTS ── */
+  #participants { background: var(--dark); }
+  #participants .section-lead { color: rgba(255,255,255,0.5); }
+  .participants-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 3rem; margin-top: 3.5rem;
+  }
+  .p-block h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; font-weight: 700;
+    color: var(--moss); margin-bottom: 1.2rem;
+  }
+  .p-list { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  .p-list li {
+    display: flex; align-items: flex-start; gap: 0.75rem;
+    font-size: 0.95rem; line-height: 1.6;
+    color: rgba(255,255,255,0.75);
+  }
+  .p-list li::before {
+    content: ''; flex-shrink: 0;
+    width: 6px; height: 6px; margin-top: 0.55em;
+    border-radius: 50%; background: var(--moss);
+  }
+  .challenge-box {
+    background: rgba(151,188,98,0.06);
+    border: 1px solid rgba(151,188,98,0.2);
+    padding: 1.75rem; margin-top: 1rem;
+  }
+
+  /* ── FIELD ── */
+  #field { background: var(--light); }
+  .field-rows { display: flex; flex-direction: column; gap: 0; margin-top: 3rem; }
+  .field-row {
+    display: grid; grid-template-columns: 220px 1fr;
+    gap: 2rem; padding: 1.75rem 0;
+    border-bottom: 1px solid rgba(44,95,45,0.15);
+    align-items: start;
+  }
+  .field-row:last-child { border-bottom: none; }
+  .field-row-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem; font-weight: 700;
+    color: var(--mid);
+    padding-right: 1rem;
+    border-right: 2px solid var(--moss);
+  }
+  .field-row-body {
+    font-size: 0.95rem; line-height: 1.8;
+    color: var(--muted);
+  }
+
+  /* ── RESOURCES ── */
+  #resources { background: var(--dark); }
+  #resources .section-lead { color: rgba(255,255,255,0.5); }
+  .resource-list { display: flex; flex-direction: column; gap: 1.5rem; margin-top: 3rem; }
+  .resource-item {
+    background: rgba(255,255,255,0.04);
+    border-left: 3px solid var(--moss);
+    padding: 1.5rem 1.75rem;
+  }
+  .resource-cite {
+    font-size: 0.9rem; line-height: 1.7;
+    color: rgba(255,255,255,0.85);
+    font-style: italic; margin-bottom: 0.75rem;
+  }
+  .resource-note {
+    font-size: 0.88rem; line-height: 1.75;
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* ── STATEMENT ── */
+  #statement { background: var(--cream); }
+  .statement-layout {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; margin-top: 3.5rem; align-items: start;
+  }
+  .statement-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.45rem; font-style: italic;
+    font-weight: 700; line-height: 1.55;
+    color: var(--dark);
+    border-left: 4px solid var(--moss);
+    padding-left: 1.75rem;
+  }
+  .goals-block h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 700;
+    color: var(--mid); margin-bottom: 1.25rem;
+    text-transform: uppercase; letter-spacing: 0.05em;
+  }
+  .goals-list { list-style: none; display: flex; flex-direction: column; gap: 1.1rem; }
+  .goals-list li {
+    display: flex; gap: 1rem; align-items: flex-start;
+    font-size: 0.95rem; line-height: 1.7; color: var(--muted);
+  }
+  .goal-num {
+    flex-shrink: 0;
+    width: 28px; height: 28px;
+    background: var(--dark); color: var(--moss);
+    font-family: 'Playfair Display', serif;
+    font-size: 0.85rem; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    margin-top: 0.05em;
+  }
+
+  /* ── MUSIC ── */
+  #music { background: var(--mid); }
+  #music .section-title { color: var(--white); }
+  #music .section-lead { color: rgba(255,255,255,0.5); }
+  .music-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem; margin-top: 3rem;
+  }
+  .music-card {
+    background: rgba(255,255,255,0.06);
+    padding: 1.5rem 1.75rem;
+    border: 1px solid rgba(255,255,255,0.08);
+    transition: background 0.2s;
+  }
+  .music-card:hover { background: rgba(255,255,255,0.1); }
+  .music-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem; font-weight: 700;
+    color: var(--moss); margin-bottom: 0.6rem;
+  }
+  .music-card p {
+    font-size: 0.88rem; line-height: 1.7;
+    color: rgba(255,255,255,0.65);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #0f2218;
+    padding: 2.5rem 2.5rem;
+    text-align: center;
+  }
+  footer p {
+    font-size: 0.8rem; color: rgba(255,255,255,0.25);
+    line-height: 1.8;
+  }
+  footer span { color: var(--moss); }
+
+  /* ── FADE-IN ON SCROLL ── */
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1; transform: translateY(0);
+  }
+
+  @media (max-width: 768px) {
+    nav ul { display: none; }
+    .overview-grid, .participants-grid, .statement-layout, .music-grid { grid-template-columns: 1fr; }
+    .field-row { grid-template-columns: 1fr; }
+    .field-row-label { border-right: none; border-bottom: 2px solid var(--moss); padding-bottom: 0.5rem; }
+    .hero-content { padding: 0 1.5rem; }
+    section { padding: 4rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="#hero">Newbury Climate Justice</a>
+  <ul>
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#participants">Participants</a></li>
+    <li><a href="#field">The Field</a></li>
+    <li><a href="#resources">Resources</a></li>
+    <li><a href="#statement">Statement</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-lines"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Action Plan Proposal · Music &amp; Social Protest</div>
+    <h1 class="hero-title">Climate Justice<br>in <em>Newbury,</em><br>Vermont</h1>
+    <p class="hero-sub">A community event proposal bringing Newbury together through music, storytelling, and song — building shared understanding of climate change as a local, urgent, and collective issue.</p>
+  </div>
+  <div class="hero-scroll">Scroll</div>
+</section>
+
+<!-- OVERVIEW -->
+<section id="overview">
+  <div class="section-inner">
+    <div class="section-label">Overview</div>
+    <h2 class="section-title">The Proposal</h2>
+    <p class="section-lead">What the project addresses, what it proposes, and why it's urgent.</p>
+    <div class="overview-grid">
+      <div class="overview-card reveal">
+        <div class="card-num">01</div>
+        <div class="card-title">Topic</div>
+        <p class="card-body">Rural climate inaction in Newbury, Vermont — a small agricultural community facing flooding, soil erosion, and economic pressure with little organized response.</p>
+      </div>
+      <div class="overview-card reveal">
+        <div class="card-num">02</div>
+        <div class="card-title">Solution</div>
+        <p class="card-body">A community event combining local music, protest song traditions, and open dialogue to build collective awareness and momentum around climate action.</p>
+      </div>
+      <div class="overview-card reveal">
+        <div class="card-num">03</div>
+        <div class="card-title">Why Now</div>
+        <p class="card-body">Vermont is experiencing accelerating climate impacts. Rural communities are often left out of urban-focused climate movements. This project brings the tradition of struggle music into a place that needs it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARTICIPANTS -->
+<section id="participants">
+  <div class="section-inner">
+    <div class="section-label" style="color:var(--moss)">Participants</div>
+    <h2 class="section-title light">Who Is Involved</h2>
+    <p class="section-lead">The event is designed for the whole community — not a specific demographic or political group.</p>
+    <div class="participants-grid">
+      <div class="p-block reveal">
+        <h3>Who Participates</h3>
+        <ul class="p-list">
+          <li>Newbury residents of all ages</li>
+          <li>Local farmers and agricultural workers</li>
+          <li>Vermont environmental organizations</li>
+          <li>Local musicians and performers</li>
+          <li>High school students and educators</li>
+        </ul>
+        <div style="margin-top:2rem">
+          <h3>Who Benefits</h3>
+          <p style="font-size:0.95rem;line-height:1.8;color:rgba(255,255,255,0.65)">The entire Newbury community, especially those whose livelihoods depend on the land and who have the least political power to demand change.</p>
+        </div>
+      </div>
+      <div class="p-block reveal">
+        <h3>Possible Challenges</h3>
+        <div class="challenge-box">
+          <ul class="p-list">
+            <li>Rural communities can be skeptical of organized activism — framing matters</li>
+            <li>Limited funding and infrastructure for large events in a small town</li>
+            <li>Political divisions around climate as a term</li>
+            <li>Getting buy-in from farmers who may feel blamed rather than supported</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THE FIELD -->
+<section id="field">
+  <div class="section-inner">
+    <div class="section-label">The Field</div>
+    <h2 class="section-title">Context &amp; Landscape</h2>
+    <p class="section-lead">How this project relates to existing work, and how it will reach people.</p>
+    <div class="field-rows">
+      <div class="field-row reveal">
+        <div class="field-row-label">Similar Projects</div>
+        <div class="field-row-body">The Highlander Folk School trained civil rights organizers through music. Vermont Folklife Center documents and activates community culture. Climate Music Project uses live performance to shift climate attitudes.</div>
+      </div>
+      <div class="field-row reveal">
+        <div class="field-row-label">How It's Different</div>
+        <div class="field-row-body">This event is hyperlocal — designed specifically for Newbury, not a traveling model. It centers the voices of people who already live there rather than importing outside organizers.</div>
+      </div>
+      <div class="field-row reveal">
+        <div class="field-row-label">Distribution</div>
+        <div class="field-row-body">Word of mouth, community bulletin boards, local Facebook groups, and partnership with the Newbury elementary school and Oxbow High School.</div>
+      </div>
+      <div class="field-row reveal">
+        <div class="field-row-label">Funding &amp; Support</div>
+        <div class="field-row-body">Vermont Arts Council grants, local church and grange hall partnerships, and crowdfunding. Possible USF community engagement funding.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESOURCES -->
+<section id="resources">
+  <div class="section-inner">
+    <div class="section-label" style="color:var(--moss)">Resources</div>
+    <h2 class="section-title light">Annotated Bibliography</h2>
+    <p class="section-lead">Course readings and supporting research that inform this proposal.</p>
+    <div class="resource-list">
+      <div class="resource-item reveal">
+        <p class="resource-cite">Ards, Angela. "Organizing the Hip-Hop Generation." In <em>That's the Joint: The Hip-Hop Studies Reader</em>, 311–323. New York: Routledge, 2004.</p>
+        <p class="resource-note">Ards identifies that successful organizing must be youth-led and go beyond race-based analysis — a model directly applicable to building a climate movement in a predominantly white rural community where economic and land-based identity is the primary frame.</p>
+      </div>
+      <div class="resource-item reveal">
+        <p class="resource-cite">Garrison, Ednie Kaeh. "U.S. Feminism–Grrrl Style! Youth (Sub)culture and the Technologics of the Third Wave." <em>Feminist Studies</em> 26:1 (2000): 141–170.</p>
+        <p class="resource-note">Garrison's analysis of how Riot Grrrl used decentralized, low-tech distribution to build a movement outside mainstream channels informs the grassroots outreach strategy for this event.</p>
+      </div>
+      <div class="resource-item reveal">
+        <p class="resource-cite">Vermont Agency of Natural Resources. "Vermont's Changing Climate." Montpelier: State of Vermont, 2023.</p>
+        <p class="resource-note">Provides data on accelerating flood events, soil erosion, and agricultural disruption in Vermont — evidence that makes this project timely and urgent. <em>Note: this is supporting data, not a class reading.</em></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATEMENT & GOALS -->
+<section id="statement">
+  <div class="section-inner">
+    <div class="section-label">Statement &amp; Goals</div>
+    <h2 class="section-title">The Core Argument</h2>
+    <div class="statement-layout">
+      <div class="reveal">
+        <blockquote class="statement-text">"This event brings Newbury together through music, storytelling, and song to build shared understanding of climate change as a local, urgent, and collective issue — not a distant political debate."</blockquote>
+      </div>
+      <div class="goals-block reveal">
+        <h3>Three Goals</h3>
+        <ul class="goals-list">
+          <li>
+            <span class="goal-num">1</span>
+            Connect residents across generational and political lines through shared musical experience.
+          </li>
+          <li>
+            <span class="goal-num">2</span>
+            Educate participants about local climate impacts using data and personal testimony.
+          </li>
+          <li>
+            <span class="goal-num">3</span>
+            Mobilize at least one concrete follow-up action — a town meeting, petition, or community garden.
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MUSIC -->
+<section id="music">
+  <div class="section-inner">
+    <div class="section-label" style="color:rgba(255,255,255,0.4)">Music &amp; Protest</div>
+    <h2 class="section-title">How Music Connects</h2>
+    <p class="section-lead">The traditions studied this semester directly inform this project's design.</p>
+    <div class="music-grid">
+      <div class="music-card reveal">
+        <h4>Freedom Songs</h4>
+        <p>Built community under pressure by giving people something to sing together. This event does the same — music as the connective tissue of a gathering, not just entertainment.</p>
+      </div>
+      <div class="music-card reveal">
+        <h4>Taiko</h4>
+        <p>Demonstrates that music and community identity are inseparable. A community that drums together is a community that sees itself as one.</p>
+      </div>
+      <div class="music-card reveal">
+        <h4>Struggle Music</h4>
+        <p>Strategies of coded meaning, call-and-response, and collective singing make protest accessible and participatory — key for a politically divided rural audience.</p>
+      </div>
+      <div class="music-card reveal">
+        <h4>Hip-Hop Organizing</h4>
+        <p>Ards' model: youth-led, multi-issue, culturally grounded. The event will center young Newbury voices rather than importing outside messengers.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>
+    <span>Climate Justice in Newbury, Vermont</span><br>
+    Action Plan Proposal · Music and Social Protest · University of San Francisco
+  </p>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
